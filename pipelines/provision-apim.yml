@@ -50,5 +50,5 @@ stages:
                 location: $(location)
                 publisherEmail: $(publisherEmail)
                 publisherName: $(publisherName)
-                # Empty customDomain: CORS falls back to localhost:5173 (first provision).
-                allowedOrigins: ${{ split(iif(eq(variables.customDomain, ''), 'http://localhost:5173', format('https://{0}', variables.customDomain)), ',') }}
+                # Origins: localhost:5173 for local dev, plus the custom domain when set.
+                allowedOrigins: ${{ split(iif(eq(variables.customDomain, ''), 'http://localhost:5173', format('https://{0},http://localhost:5173', variables.customDomain)), ',') }}

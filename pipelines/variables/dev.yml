@@ -4,4 +4,4 @@ variables:
   serviceConnection: sc-krtrun-dev
 
   # Custom domain of the Static Web App (Cloudflare CNAME, DNS only, not proxied).
-  customDomain: ''
+  customDomain: krtrun.kaicloudeg.online
