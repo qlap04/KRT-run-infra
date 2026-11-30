@@ -14,8 +14,9 @@ resource zones 'Microsoft.Network/privateDnsZones@2020-06-01' = [for s in storag
 }]
 
 resource links 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = [for (s, i) in storageServices: {
-  parent: zones[i]
-  name: 'link-vnet'
+  // Full name instead of parent: zones[i]. With parent, Bicep 0.47 inlines dnsZoneName() without
+  // its __bicep. prefix and ARM rejects the template (InvalidTemplate).
+  name: '${dnsZoneName(s)}/link-vnet'
   location: 'global'
   tags: tags
   properties: {
@@ -23,4 +24,5 @@ resource links 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01
     // Required by the API (no default). false = no auto-registration of VM records.
     registrationEnabled: false
   }
+  dependsOn: [zones[i]]
 }]
